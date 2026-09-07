@@ -1,0 +1,17 @@
+{
+  "name": "project-analysis-agents",
+  "displayName": "Project Analysis Agents",
+  "description": "Pipeline de agentes para analizar requerimientos de proyecto, hacer análisis técnico y generar automáticamente las skills de Claude Code que el proyecto necesita.",
+  "version": "0.1.0",
+  "author": {
+    "name": "juki-dev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "requirements-analysis",
+    "technical-analysis",
+    "skills-generation",
+    "agents",
+    "pipeline"
+  ]
+}

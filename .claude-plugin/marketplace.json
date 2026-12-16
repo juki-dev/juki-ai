@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "juki-ai",
+  "description": "Plugins propios de Cristian Henao: skills de día a día y herramientas de desarrollo.",
+  "owner": {
+    "name": "Cristian Leandro Henao Santa",
+    "url": "https://github.com/juki-dev"
+  },
+  "metadata": {
+    "pluginRoot": "./plugins"
+  },
+  "plugins": [
+    {
+      "name": "juki-personal",
+      "source": "./plugins/juki-personal",
+      "displayName": "Juki Personal",
+      "description": "Skills personales: CV a la medida de una vacante y mantenimiento del hogar en Notion.",
+      "category": "productividad",
+      "tags": ["cv", "postulaciones", "notion", "hogar", "mantenimiento"],
+      "author": {
+        "name": "Cristian Leandro Henao Santa"
+      }
+    }
+  ]
+}

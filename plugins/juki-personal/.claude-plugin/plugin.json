@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "juki-personal",
+  "displayName": "Juki Personal",
+  "description": "Skills personales: CV a la medida de una vacante y mantenimiento del hogar en Notion.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Cristian Leandro Henao Santa"
+  },
+  "homepage": "https://github.com/juki-dev/juki-ai",
+  "repository": "https://github.com/juki-dev/juki-ai",
+  "license": "UNLICENSED",
+  "keywords": [
+    "cv",
+    "postulaciones",
+    "notion",
+    "hogar",
+    "mantenimiento"
+  ]
+}

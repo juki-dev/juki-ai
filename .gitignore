@@ -141,3 +141,10 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+!.claude-plugin/marketplace.json
+
+# Configuración personal (vive en ~/.config/juki-ai/)
+plugins/**/config.json
+plugins/**/cv.json
+plugins/**/cv-data*.md

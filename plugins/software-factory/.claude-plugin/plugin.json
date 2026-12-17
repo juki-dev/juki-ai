@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "software-factory",
+  "displayName": "Software Factory",
+  "description": "Agentes que llevan una idea desde una especificación vaga hasta software entregado: análisis de requerimientos, diseño técnico, desarrollo y pruebas.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Cristian Leandro Henao Santa"
+  },
+  "homepage": "https://github.com/juki-dev/juki-ai",
+  "repository": "https://github.com/juki-dev/juki-ai",
+  "license": "UNLICENSED",
+  "keywords": [
+    "software-factory",
+    "requerimientos",
+    "analisis",
+    "notion"
+  ]
+}

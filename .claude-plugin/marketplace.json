@@ -20,6 +20,17 @@
       "author": {
         "name": "Cristian Leandro Henao Santa"
       }
+    },
+    {
+      "name": "software-factory",
+      "source": "./plugins/software-factory",
+      "displayName": "Software Factory",
+      "description": "Agentes que llevan una idea desde una especificación vaga hasta software entregado, empezando por el análisis de requerimientos.",
+      "category": "desarrollo",
+      "tags": ["software-factory", "requerimientos", "notion"],
+      "author": {
+        "name": "Cristian Leandro Henao Santa"
+      }
     }
   ]
 }

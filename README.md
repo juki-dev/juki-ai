@@ -34,6 +34,14 @@ Skills para tareas del día a día.
 | `cv-tailor` | Adapta mi CV a una vacante, en el idioma de la oferta, genera un PDF compatible con ATS y puede registrar la postulación. | Python con `reportlab`; conector de Notion (y Google Drive para guardar el PDF) |
 | `mantenimiento-hogar` | Registra mantenimientos, crea tareas y consulta pendientes y gastos de vehículos, plantas, mascota y hogar. | Conector de Notion |
 
+### Plugin `software-factory`
+
+Agentes que llevan una idea desde una especificación vaga hasta software entregado, una estación a la vez. Detalle en [su README](plugins/software-factory/README.md).
+
+| Skill | Qué hace | Requiere |
+| --- | --- | --- |
+| `analista-requerimientos` | Convierte una spec vaga en requerimientos técnicos: diagnostica qué falta, hace las preguntas críticas y entrega un documento listo para el líder técnico. | Conector de Notion (opcional) |
+
 ### En construcción
 
 El plugin `juki-dev` reunirá skills, agentes y hooks para trabajo de código: revisión, pruebas y convenciones propias.
@@ -48,7 +56,7 @@ Funciona en [Claude Code](https://code.claude.com/docs) y se puede agregar en cl
 
 ### Instalar en claude.ai
 
-En [claude.ai/customize/plugins](https://claude.ai/customize/plugins), elige **Add → Add marketplace**, escribe `juki-dev/juki-ai` e instala **Juki Personal**.
+En [claude.ai/customize/plugins](https://claude.ai/customize/plugins), elige **Add → Add marketplace**, escribe `juki-dev/juki-ai` e instala **Juki Personal** y/o **Software Factory**.
 
 ### Instalar en Claude Code
 
@@ -57,6 +65,7 @@ Dentro de una sesión de Claude Code:
 ```text
 /plugin marketplace add juki-dev/juki-ai
 /plugin install juki-personal@juki-ai
+/plugin install software-factory@juki-ai
 ```
 
 Luego ejecuta `/reload-plugins` o reinicia la sesión.
@@ -66,7 +75,7 @@ Luego ejecuta `/reload-plugins` o reinicia la sesión.
 ```bash
 git clone https://github.com/juki-dev/juki-ai.git
 cd juki-ai
-claude --plugin-dir ./plugins/juki-personal
+claude --plugin-dir ./plugins/juki-personal --plugin-dir ./plugins/software-factory
 ```
 
 ### Configurar tus datos
@@ -91,6 +100,7 @@ Puedes pedir la tarea en lenguaje natural o llamar la skill por su nombre:
 ```text
 /juki-personal:cv-tailor <texto de la vacante>
 /juki-personal:mantenimiento-hogar ¿qué toca esta semana?
+/software-factory:analista-requerimientos <spec o enlace de Notion>
 ```
 
 ```text
@@ -112,13 +122,19 @@ juki-ai/
 ├── .claude-plugin/
 │   └── marketplace.json          # Catálogo de plugins
 └── plugins/
-    └── juki-personal/
+    ├── juki-personal/
+    │   ├── .claude-plugin/
+    │   │   └── plugin.json       # Manifiesto y versión del plugin
+    │   └── skills/
+    │       ├── setup/            # Configuración inicial y plantilla
+    │       ├── cv-tailor/        # SKILL.md y script del PDF
+    │       └── mantenimiento-hogar/
+    └── software-factory/
         ├── .claude-plugin/
-        │   └── plugin.json       # Manifiesto y versión del plugin
+        │   └── plugin.json
+        ├── README.md             # Estaciones de la fábrica
         └── skills/
-            ├── setup/            # Configuración inicial y plantilla
-            ├── cv-tailor/        # SKILL.md y script del PDF
-            └── mantenimiento-hogar/
+            └── analista-requerimientos/   # SKILL.md y plantilla del documento
 ```
 
 ## Seguimiento de cambios

@@ -3,6 +3,44 @@
 **Estado:** Listo para diseño técnico | No listo (falta: …)
 **Versión:** 1 · **Fecha:** <AAAA-MM-DD> · **Fuente:** <enlace a la spec (Notion, issue de GitHub o GitLab) o "chat">
 
+## Brief visual
+
+Cómo entendió el analista el proyecto. Línea punteada: supuesto (con su id). Etiqueta que termina en `?`: pendiente de confirmar.
+
+**Mapa del proyecto:** quién lo usa, qué hace el sistema y con qué se conecta.
+
+```mermaid
+flowchart LR
+  subgraph usuarios["Usuarios"]
+    rol1["Rol 1"]
+    rol2["Rol 2"]
+  end
+  subgraph sistema["Nombre del proyecto"]
+    cap1["Capacidad 1"]
+    cap2["Capacidad 2"]
+    cap3["Capacidad 3?"]
+  end
+  subgraph fuera["Fuera de alcance"]
+    no1["Lo que no entra en esta entrega"]
+  end
+  ext1["Sistema externo"]
+  rol1 --> cap1
+  rol1 --> cap2
+  rol2 --> cap3
+  cap2 -. "S1" .-> ext1
+```
+
+**Flujo principal:** el caso de uso más importante, de punta a punta.
+
+```mermaid
+flowchart TD
+  inicio(["Rol 1 inicia la acción"]) --> paso1["Paso 1"]
+  paso1 --> dec1{"¿Se cumple la condición?"}
+  dec1 -- "Sí" --> paso2["Paso 2"]
+  dec1 -- "No" --> fallo1["Qué ve el usuario si falla"]
+  paso2 --> fin(["Resultado para el usuario"])
+```
+
 ## 1. Contexto y objetivo
 
 - **Problema:** qué pasa hoy y a quién le duele.
@@ -98,6 +136,7 @@ Fecha límite, presupuesto, tecnologías o proveedores impuestos, equipo disponi
 - [ ] Datos sensibles e integraciones identificados, con dueño.
 - [ ] Ninguna pregunta abierta bloquea un RF con prioridad "Debe".
 - [ ] Cada supuesto tiene quién lo confirma.
+- [ ] El brief visual coincide con el alcance y con los RF de prioridad Debe, y el usuario lo revisó.
 
 ## Historial de cambios
 

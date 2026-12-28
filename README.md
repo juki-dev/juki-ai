@@ -40,7 +40,7 @@ Agentes que llevan una idea desde una especificación vaga hasta software entreg
 
 | Skill | Qué hace | Requiere |
 | --- | --- | --- |
-| `analista-requerimientos` | Convierte una spec vaga en requerimientos técnicos: diagnostica qué falta, hace las preguntas críticas y entrega un documento listo para el líder técnico. | Opcional: conector de Notion, y para leer issues el conector de GitHub o GitLab o las CLI `gh` / `glab` |
+| `analista-requerimientos` | Convierte una spec vaga en requerimientos técnicos: diagnostica qué falta, muestra en Mermaid cómo entendió el proyecto, hace las preguntas críticas y entrega un documento listo para el líder técnico. | Opcional: conector de Notion, y para leer issues el conector de GitHub o GitLab o las CLI `gh` / `glab` |
 
 ### En construcción
 

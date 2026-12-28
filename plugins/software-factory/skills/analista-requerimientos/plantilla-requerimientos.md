@@ -1,7 +1,7 @@
 # Requerimientos técnicos — <nombre del proyecto>
 
 **Estado:** Listo para diseño técnico | No listo (falta: …)
-**Versión:** 1 · **Fecha:** <AAAA-MM-DD> · **Fuente:** <enlace a la spec o "chat">
+**Versión:** 1 · **Fecha:** <AAAA-MM-DD> · **Fuente:** <enlace a la spec (Notion, issue de GitHub o GitLab) o "chat">
 
 ## 1. Contexto y objetivo
 

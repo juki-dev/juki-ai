@@ -40,7 +40,7 @@ Agentes que llevan una idea desde una especificación vaga hasta software entreg
 
 | Skill | Qué hace | Requiere |
 | --- | --- | --- |
-| `analista-requerimientos` | Convierte una spec vaga en requerimientos técnicos: diagnostica qué falta, hace las preguntas críticas y entrega un documento listo para el líder técnico. | Conector de Notion (opcional) |
+| `analista-requerimientos` | Convierte una spec vaga en requerimientos técnicos: diagnostica qué falta, hace las preguntas críticas y entrega un documento listo para el líder técnico. | Opcional: conector de Notion, y para leer issues el conector de GitHub o GitLab o las CLI `gh` / `glab` |
 
 ### En construcción
 
@@ -100,7 +100,7 @@ Puedes pedir la tarea en lenguaje natural o llamar la skill por su nombre:
 ```text
 /juki-personal:cv-tailor <texto de la vacante>
 /juki-personal:mantenimiento-hogar ¿qué toca esta semana?
-/software-factory:analista-requerimientos <spec o enlace de Notion>
+/software-factory:analista-requerimientos <spec, enlace de Notion o issue>
 ```
 
 ```text

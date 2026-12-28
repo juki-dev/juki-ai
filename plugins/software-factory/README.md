@@ -18,7 +18,7 @@ Agentes que llevan una idea desde una especificación vaga hasta software entreg
 
 ## Analista de requerimientos
 
-Lee la spec, muestra qué está claro, qué es ambiguo y qué falta, entrega un brief visual con dos diagramas Mermaid (el mapa del proyecto y su flujo principal) para que veas cómo lo entendió, y hace las preguntas críticas en rondas de máximo cinco, cada una con su porqué y un valor por defecto. Lo que no se sabe queda como supuesto explícito. Entrega un documento con [esta estructura](skills/analista-requerimientos/plantilla-requerimientos.md) y lo guarda en Notion, como comentario del issue o como archivo del repositorio si lo confirmas.
+Lee la spec, muestra qué está claro, qué es ambiguo y qué falta, y hace las preguntas críticas en rondas de máximo cinco, cada una con su porqué y un valor por defecto. Lo que no se sabe queda como supuesto explícito. Al terminar las preguntas, entrega un brief visual con dos diagramas Mermaid (el mapa del proyecto y su flujo principal) para que confirmes cómo lo entendió, y los ajusta si corriges algo. Entrega un documento con [esta estructura](skills/analista-requerimientos/plantilla-requerimientos.md) y lo guarda en Notion, como comentario del issue o como archivo del repositorio si lo confirmas.
 
 Como entrada acepta texto en el chat, una página de Notion o issues de GitHub o GitLab (uno solo, o varios de un milestone o una épica). Para leer issues usa el conector de GitHub o GitLab, o las CLI `gh` y `glab` autenticadas.
 

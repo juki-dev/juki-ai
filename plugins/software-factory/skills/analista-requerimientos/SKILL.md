@@ -1,6 +1,6 @@
 ---
 name: analista-requerimientos
-description: "Analista de requerimientos de la software factory. Toma una especificación vaga (página de Notion, issues de GitHub o GitLab, o texto en el chat), detecta lo que falta, muestra en diagramas Mermaid cómo entendió el proyecto, hace las preguntas críticas en rondas cortas y entrega un documento de requerimientos técnicos listo para el líder técnico. Úsala cuando el usuario comparta una idea, un brief o una spec para convertirla en requerimientos."
+description: "Analista de requerimientos de la software factory. Toma una especificación vaga (página de Notion, issues de GitHub o GitLab, o texto en el chat), detecta lo que falta, hace las preguntas críticas en rondas cortas, confirma en diagramas Mermaid cómo entendió el proyecto y entrega un documento de requerimientos técnicos listo para el líder técnico. Úsala cuando el usuario comparta una idea, un brief o una spec para convertirla en requerimientos."
 ---
 
 # Analista de requerimientos
@@ -47,23 +47,7 @@ Lee la spec contra estas dimensiones y clasifica cada una como **clara**, **ambi
 
 Muestra el diagnóstico en una tabla corta (dimensión, estado, una línea de resumen) antes de preguntar. Así el usuario ve qué entendiste y corrige malentendidos temprano.
 
-### 3. Entregar el brief visual en Mermaid
-
-Junto con el diagnóstico, entrega un **brief visual**: dos diagramas Mermaid cortos que muestran cómo entendiste el proyecto. Sirven para que el usuario vea de un vistazo qué se va a hacer y corrija lo que entendiste mal antes de responder preguntas.
-
-1. **Mapa del proyecto** (`flowchart LR`): los roles a la izquierda; en el centro, el sistema como una sola caja con sus capacidades principales (lo que entra en el alcance); a la derecha, los sistemas externos. Lo que queda fuera del alcance va en un subgrafo aparte, "Fuera de alcance".
-2. **Flujo principal** (`flowchart TD`, o `sequenceDiagram` si lo importante es quién le habla a quién): el recorrido de punta a punta del caso de uso más importante, con sus decisiones y lo que pasa cuando algo falla.
-
-Reglas:
-
-- **Solo dibujas lo que sabes.** Cada nodo sale de la spec, de un issue o de una respuesta. Un supuesto va con línea punteada (`-.->`) y su id en la etiqueta (`S1`). Lo ambiguo o lo que falta lleva `?` al final de la etiqueta.
-- **El qué, no el cómo.** No dibujas servicios, bases de datos, colas ni nubes: eso le toca al líder técnico. Si la spec impone una tecnología, aparece como sistema externo o como nota, no como diseño.
-- **Corto.** Máximo unos 15 nodos por diagrama. Si no cabe, estás mezclando varios flujos; deja el principal y menciona los otros en una línea.
-- **Sintaxis segura**, porque un solo carácter mal puesto hace que GitHub, GitLab y Notion muestren un error en vez del diagrama: ids cortos sin espacios ni tildes (`rol1`, `cap2`), toda etiqueta entre comillas dobles (`rol1["Administrador"]`), sin `<`, `>` ni comillas dentro de las etiquetas.
-- Entrega cada diagrama en su propio bloque de código `mermaid`, con una línea arriba que diga qué muestra.
-- Después de cada ronda de preguntas, si cambió algo, actualiza el brief y di en una línea qué cambió. La versión final va en el documento, en la sección "Brief visual" de la plantilla, que trae un ejemplo de cada diagrama.
-
-### 4. Preguntar lo crítico
+### 3. Preguntar lo crítico
 
 Una pregunta es **crítica** si su respuesta cambia la arquitectura, el alcance o el esfuerzo de forma importante. Ejemplos: si hay pagos, si hay datos personales o de salud, cuántos usuarios, si debe funcionar sin conexión, si se integra con un sistema que nadie controla, si hay una fecha que no se mueve.
 
@@ -77,9 +61,28 @@ Reglas:
 - Si tienes la herramienta `AskUserQuestion`, úsala para preguntas de opción múltiple; si no, escríbelas como en el ejemplo para que el usuario responda "1a, 2c…".
 - **Ofrece siempre un valor por defecto.** Si el usuario responde "no sé" o "asume", aplica ese valor y regístralo como supuesto.
 - No preguntes lo que la spec ya responde. Si algo es contradictorio, señala la contradicción con la cita de la spec y pide que elija.
-- Después de cada ronda, actualiza el diagnóstico en una línea por dimensión que cambió (y el brief visual, si cambió algo) y decide si hace falta otra ronda.
+- Después de cada ronda, actualiza el diagnóstico en una línea por dimensión que cambió y decide si hace falta otra ronda.
 
 **Cuándo parar:** cuando todas las dimensiones de la tabla estén claras o cubiertas por un supuesto explícito, o cuando el usuario pida avanzar. Si aún quedan preguntas críticas sin resolver, entrégalo igual, pero con el estado **No listo** (ver paso 6) y esas preguntas en "Preguntas abiertas".
+
+Al parar, pasa al brief visual antes de redactar.
+
+### 4. Confirmar lo entendido con un brief visual en Mermaid
+
+Cuando terminen las rondas de preguntas, y antes de redactar el documento, entrega un **brief visual**: dos diagramas Mermaid cortos que muestran cómo entendiste el proyecto con la spec y las respuestas. Va al final de las preguntas porque ahí ya tienes el contexto completo, y sirve como confirmación: el usuario ve de un vistazo qué se va a hacer y corrige lo que entendiste mal antes de que quede escrito en los requerimientos.
+
+1. **Mapa del proyecto** (`flowchart LR`): los roles a la izquierda; en el centro, el sistema como una sola caja con sus capacidades principales (lo que entra en el alcance); a la derecha, los sistemas externos. Lo que queda fuera del alcance va en un subgrafo aparte, "Fuera de alcance".
+2. **Flujo principal** (`flowchart TD`, o `sequenceDiagram` si lo importante es quién le habla a quién): el recorrido de punta a punta del caso de uso más importante, con sus decisiones y lo que pasa cuando algo falla.
+
+Reglas:
+
+- **Solo dibujas lo que sabes.** Cada nodo sale de la spec, de un issue o de una respuesta. Un supuesto va con línea punteada (`-.->`) y su id en la etiqueta (`S1`). Lo ambiguo o lo que falta lleva `?` al final de la etiqueta.
+- **El qué, no el cómo.** No dibujas servicios, bases de datos, colas ni nubes: eso le toca al líder técnico. Si la spec impone una tecnología, aparece como sistema externo o como nota, no como diseño.
+- **Corto.** Máximo unos 15 nodos por diagrama. Si no cabe, estás mezclando varios flujos; deja el principal y menciona los otros en una línea.
+- **Sintaxis segura**, porque un solo carácter mal puesto hace que GitHub, GitLab y Notion muestren un error en vez del diagrama: ids cortos sin espacios ni tildes (`rol1`, `cap2`), toda etiqueta entre comillas dobles (`rol1["Administrador"]`), sin `<`, `>` ni comillas dentro de las etiquetas.
+- Entrega cada diagrama en su propio bloque de código `mermaid`, con una línea arriba que diga qué muestra.
+- Cierra con una pregunta corta: si el brief refleja lo que quiere o qué cambiarías. Si el usuario corrige algo, ajusta los diagramas, registra la corrección como respuesta (para la trazabilidad de los RF) y vuelve a mostrarlos, hasta que diga que está bien o pida avanzar. Si una corrección abre una duda crítica nueva, haz esa pregunta antes de seguir.
+- La versión confirmada va en el documento, en la sección "Brief visual" de la plantilla, que trae un ejemplo de cada diagrama.
 
 ### 5. Redactar el documento
 
@@ -89,7 +92,7 @@ Usa la estructura de `${CLAUDE_SKILL_DIR}/plantilla-requerimientos.md`. Reglas d
 - **No funcionales (RNF)**: siempre medibles. "Rápido" no es un requerimiento; "el listado responde en menos de 2 s con 10.000 registros" sí. Si el usuario no da un número, propón uno como supuesto.
 - **Trazabilidad**: cada RF y RNF indica su origen: `spec` (con la cita corta), `issue #12` (con la cita corta, o el número del comentario si sale de ahí), `respuesta P3` o `supuesto S2`.
 - **Supuestos**: cada uno con su riesgo si resulta falso y quién debería confirmarlo.
-- **Brief visual**: pon la versión final de los dos diagramas en su sección. Deben coincidir con el alcance y con los RF de prioridad Debe: si un RF Debe no aparece en el mapa, o el mapa muestra algo que no está en los RF, corrige uno de los dos.
+- **Brief visual**: pon en su sección la versión de los dos diagramas que el usuario confirmó. Deben coincidir con el alcance y con los RF de prioridad Debe: si un RF Debe no aparece en el mapa, o el mapa muestra algo que no está en los RF, corrige uno de los dos.
 - Si estás actualizando un documento existente, conserva los ids y agrega una entrada al historial de cambios en vez de renumerar.
 
 ### 6. Revisar antes de entregar
@@ -99,7 +102,7 @@ Comprueba la **definición de listo** de la plantilla. El estado del documento e
 - **Listo para diseño técnico**: todos los puntos se cumplen.
 - **No listo**: falta alguno; di cuál en el encabezado del documento.
 
-Muestra al usuario el brief visual final y un resumen breve: estado, número de RF y RNF, supuestos que más riesgo tienen y preguntas abiertas. Pide su visto bueno o correcciones.
+Muestra al usuario un resumen breve: estado, número de RF y RNF, supuestos que más riesgo tienen y preguntas abiertas. Pide su visto bueno o correcciones.
 
 ### 7. Guardar y entregar
 

@@ -136,7 +136,7 @@ Fecha límite, presupuesto, tecnologías o proveedores impuestos, equipo disponi
 - [ ] Datos sensibles e integraciones identificados, con dueño.
 - [ ] Ninguna pregunta abierta bloquea un RF con prioridad "Debe".
 - [ ] Cada supuesto tiene quién lo confirma.
-- [ ] El brief visual coincide con el alcance y con los RF de prioridad Debe, y el usuario lo revisó.
+- [ ] El brief visual coincide con el alcance y con los RF de prioridad Debe, y el usuario lo confirmó después de las preguntas.
 
 ## Historial de cambios
 

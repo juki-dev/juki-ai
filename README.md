@@ -41,6 +41,10 @@ Agentes que llevan una idea desde una especificación vaga hasta software entreg
 | Skill | Qué hace | Requiere |
 | --- | --- | --- |
 | `analista-requerimientos` | Convierte una spec vaga en requerimientos técnicos: diagnostica qué falta, hace las preguntas críticas, confirma en Mermaid cómo entendió el proyecto y entrega un documento listo para el líder técnico. | Opcional: conector de Notion, y para leer issues el conector de GitHub o GitLab o las CLI `gh` / `glab` |
+| `lider-tecnico` | Convierte los requerimientos en una arquitectura simple con diagramas en Mermaid, decisiones y orden de construcción. Si hay cambios de interfaz, la deja pendiente y encarga el diseño. | Opcional: los mismos conectores o CLI que el analista |
+| `disenador-ui` | Toma el encargo de diseño y diseña las pantallas en Figma, en Claude Design o en un borrador de texto, con su impacto en la arquitectura. | Opcional: servidor MCP de Figma o Claude Design |
+| `generador-equipo` | Crea en el repositorio del proyecto el `CLAUDE.md`, una skill por competencia y los agentes que lo van a construir. | — |
+| `fabrica` | Encadena las cuatro estaciones, con una parada para tu visto bueno entre cada una. | — |
 
 ### En construcción
 
@@ -101,6 +105,8 @@ Puedes pedir la tarea en lenguaje natural o llamar la skill por su nombre:
 /juki-personal:cv-tailor <texto de la vacante>
 /juki-personal:mantenimiento-hogar ¿qué toca esta semana?
 /software-factory:analista-requerimientos <spec, enlace de Notion o issue>
+/software-factory:lider-tecnico <documento de requerimientos>
+/software-factory:fabrica <idea, enlace de Notion o issue>
 ```
 
 ```text
@@ -133,8 +139,13 @@ juki-ai/
         ├── .claude-plugin/
         │   └── plugin.json
         ├── README.md             # Estaciones de la fábrica
+        ├── agents/               # Agentes delgados que cargan las skills (estaciones 2, 2b y 3)
         └── skills/
-            └── analista-requerimientos/   # SKILL.md y plantilla del documento
+            ├── analista-requerimientos/   # SKILL.md y plantilla del documento
+            ├── lider-tecnico/             # SKILL.md y plantilla de arquitectura
+            ├── disenador-ui/              # SKILL.md y plantilla de la entrega de diseño
+            ├── generador-equipo/          # SKILL.md y plantillas de CLAUDE.md, skill y agente
+            └── fabrica/                   # Orquestación de punta a punta
 ```
 
 ## Seguimiento de cambios

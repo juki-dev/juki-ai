@@ -4,9 +4,9 @@
 
 ## Documentos de referencia
 
-- Requerimientos: <enlace o ruta> (versión <n>)
-- Arquitectura: <enlace o ruta> (versión <n>)
-- Diseño: <enlace o ruta, o "no aplica">
+- Requerimientos: `docs/requerimientos.md` (versión <n>)
+- Arquitectura: `docs/arquitectura.md` (versión <n>)
+- Diseño: `docs/diseno-ED-<n>.md` y el enlace al archivo de diseño, o "no aplica"
 
 Ante una duda de alcance, manda el documento de requerimientos; ante una duda técnica, el de arquitectura.
 
@@ -25,6 +25,8 @@ Ante una duda de alcance, manda el documento de requerimientos; ante una duda t�
 - Probar: `<comando>` o `TODO: confirmar`
 - Ejecutar en local: `<comando>` o `TODO: confirmar`
 - Desplegar: `<comando o pipeline>` o `TODO: confirmar`
+
+El incremento que crea el esqueleto del repositorio reemplaza cada `TODO: confirmar` de esta sección por el comando real.
 
 ## Cómo se trabaja
 

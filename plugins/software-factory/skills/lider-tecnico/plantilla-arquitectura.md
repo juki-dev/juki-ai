@@ -39,7 +39,7 @@ flowchart LR
 ### DA-01 — <decisión corta>
 - **Decisión:** qué se elige.
 - **Alternativas descartadas:** cuáles y por qué no.
-- **Por qué:** el requerimiento, restricción o preferencia que la justifica (RF, RNF, restricción, respuesta P<n> o supuesto S<n>).
+- **Por qué:** el requerimiento, restricción o preferencia que la justifica (RF, RNF, restricción, respuesta E<n> o supuesto S<n>).
 - **Consecuencia que se acepta:** lo que cuesta esta decisión.
 
 ## 5. Modelo de datos

@@ -53,7 +53,7 @@ Toma el encargo de diseño y devuelve una [entrega de diseño](skills/disenador-
 - **Claude Design**: prepara el encargo para pegar en Claude Design y lee lo que exportas (enlace, HTML, carpeta o paquete para Claude Code).
 - **Texto**: un borrador con la estructura de cada pantalla y la navegación en Mermaid, cuando no hay ninguna herramienta de diseño.
 
-Antes de escribir en Figma o Claude Design pide confirmación. Los pasos de ambas herramientas aún no se han probado con una cuenta real.
+Antes de escribir en Figma o Claude Design pide confirmación. El modo Figma se probó con una cuenta real el 2026-12-29 con el piloto de la factory (archivo nuevo, variables, componentes base y 40 frames); el de Claude Design aún no se ha probado.
 
 ```text
 /software-factory:disenador-ui <enlace al documento de arquitectura>
@@ -61,7 +61,7 @@ Antes de escribir en Figma o Claude Design pide confirmación. Los pasos de amba
 
 ## Generador del equipo
 
-Lee la arquitectura y deja el repositorio del proyecto listo para que lo construyan agentes: un `CLAUDE.md` corto con el stack, las decisiones, los comandos y cómo se trabaja; una skill por cada competencia que pidió la arquitectura en `.claude/skills/`; y un equipo mínimo de agentes en `.claude/agents/` (implementador, revisor y qa, más especialistas solo si la arquitectura los justifica). Muestra el plan antes de escribir, no inventa comandos (los marca `TODO: confirmar`) y no hace commit sin que lo pidas.
+Lee la arquitectura y deja el repositorio del proyecto listo para que lo construyan agentes: un `CLAUDE.md` corto con el stack, las decisiones, los comandos y cómo se trabaja; una skill por cada competencia que pidió la arquitectura en `.claude/skills/`; y un equipo mínimo de agentes en `.claude/agents/` (implementador, revisor y qa, más especialistas solo si la arquitectura los justifica). Copia los documentos de la factory a `docs/` para que los enlaces sigan valiendo en el repositorio y, si trabajas por issues, puede dejar un borrador de issue por incremento sin publicarlo. Muestra el plan antes de escribir, no inventa comandos (los marca `TODO: confirmar`) y no hace commit sin que lo pidas.
 
 ```text
 /software-factory:generador-equipo <enlace o ruta del documento de arquitectura>
@@ -73,7 +73,7 @@ Lee la arquitectura y deja el repositorio del proyecto listo para que lo constru
 /software-factory:fabrica <idea, enlace de Notion, issue o milestone>
 ```
 
-Lleva la entrada por las cuatro estaciones, guarda dónde quedó cada documento y para entre una y otra para tu visto bueno. Si ya hay documentos de un recorrido anterior, retoma desde donde quedó.
+Lleva la entrada por las cuatro estaciones, guarda dónde quedó cada documento y para entre una y otra para tu visto bueno. Si ya hay documentos de un recorrido anterior, retoma desde donde quedó. Si le dices que decida por ti entre estaciones, corre todo seguido y al final te muestra lo que te habría preguntado.
 
 ## Skills y agentes
 

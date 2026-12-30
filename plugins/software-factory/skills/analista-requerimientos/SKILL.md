@@ -55,9 +55,10 @@ Reglas:
 
 - **Rondas de máximo 5 preguntas**, ordenadas por impacto. Las de detalle esperan hasta resolver las críticas, y muchas se pueden cubrir con un supuesto razonable.
 - **Cada pregunta trae su porqué y opciones.** Formato:
-  > **P1. ¿Los usuarios pagan dentro de la aplicación?**
+  > **E1. ¿Los usuarios pagan dentro de la aplicación?**
   > Por qué importa: con pagos entran un proveedor de pagos, conciliación y requisitos de seguridad.
   > Opciones: a) No · b) Sí, pago único · c) Sí, suscripción · *Si no sabes, asumo (a).*
+- **Numera las preguntas de la entrevista con E** (E1, E2… en todas las rondas). La letra P queda para las preguntas abiertas del documento, y las estaciones siguientes continúan esa serie; así una respuesta de la entrevista no se confunde con una pregunta sin resolver.
 - Si tienes la herramienta `AskUserQuestion`, úsala para preguntas de opción múltiple; si no, escríbelas como en el ejemplo para que el usuario responda "1a, 2c…".
 - **Ofrece siempre un valor por defecto.** Si el usuario responde "no sé" o "asume", aplica ese valor y regístralo como supuesto.
 - No preguntes lo que la spec ya responde. Si algo es contradictorio, señala la contradicción con la cita de la spec y pide que elija.
@@ -90,7 +91,7 @@ Usa la estructura de `${CLAUDE_SKILL_DIR}/plantilla-requerimientos.md`. Reglas d
 
 - **Requerimientos funcionales (RF)**: uno por comportamiento, con id estable (`RF-01`, `RF-02`…), prioridad MoSCoW (Debe / Debería / Podría / No en esta entrega) y al menos un criterio de aceptación en formato Dado / Cuando / Entonces.
 - **No funcionales (RNF)**: siempre medibles. "Rápido" no es un requerimiento; "el listado responde en menos de 2 s con 10.000 registros" sí. Si el usuario no da un número, propón uno como supuesto.
-- **Trazabilidad**: cada RF y RNF indica su origen: `spec` (con la cita corta), `issue #12` (con la cita corta, o el número del comentario si sale de ahí), `respuesta P3` o `supuesto S2`.
+- **Trazabilidad**: cada RF y RNF indica su origen: `spec` (con la cita corta), `issue #12` (con la cita corta, o el número del comentario si sale de ahí), `respuesta E3` o `supuesto S2`.
 - **Supuestos**: cada uno con su riesgo si resulta falso y quién debería confirmarlo.
 - **Brief visual**: pon en su sección la versión de los dos diagramas que el usuario confirmó. Deben coincidir con el alcance y con los RF de prioridad Debe: si un RF Debe no aparece en el mapa, o el mapa muestra algo que no está en los RF, corrige uno de los dos.
 - Si estás actualizando un documento existente, conserva los ids y agrega una entrada al historial de cambios en vez de renumerar.

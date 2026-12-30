@@ -47,6 +47,17 @@ En cada parada, muestra la tabla de estado, lo más importante que salió de la 
 
 Si el usuario lo pide, las estaciones 2, 2b y 3 pueden correr con sus agentes (`software-factory:lider-tecnico`, `software-factory:disenador-ui` y `software-factory:generador-equipo`) para no llenar esta conversación. Pásales la ruta o el contenido del documento de entrada y, al generador, la ruta de destino. Esos agentes aplican valores por defecto en vez de preguntar, así que revisa sus supuestos con el usuario en cada parada. La estación 1 siempre corre en conversación, porque su valor está en las preguntas.
 
+## Modo con visto bueno delegado
+
+Si el usuario dice que tú decides entre estación y estación (por ejemplo, para probar la línea de punta a punta), corre las estaciones seguidas en esta conversación sin parar a pedir el sí:
+
+- Cada skill sigue su método y aplica su regla de visto bueno delegado: decide con tu mejor criterio y anota lo que le habrías preguntado.
+- Sí paras si aparece una decisión de producto nueva que ningún documento responde, o un paso que no se puede deshacer o que llega a otras personas (publicar, abrir un PR, compartir un archivo).
+- En Figma, con la decisión delegada, solo se crea un archivo nuevo en los borradores del usuario.
+- Al final, muestra la tabla de estado y una sección **Lo que habría preguntado**, estación por estación.
+
+**Contexto.** Correr todo en una sola conversación consume mucho contexto, sobre todo el diseño en Figma (sus skills son largas y cada tanda de pantallas pesa). El agente `software-factory:disenador-ui` solo lee en Figma y entrega un borrador de texto, así que para diseñar de verdad la estación 2b corre en la conversación; las estaciones 2 y 3 sí pueden ir con sus agentes.
+
 ## Al terminar
 
 Muestra la tabla final, los `TODO: confirmar` del generador y el siguiente paso: pedirle al agente `implementador` del proyecto el primer incremento del orden de construcción.

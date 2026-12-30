@@ -30,6 +30,8 @@ Busca **Arquitectura — <proyecto>** donde la dejó el líder técnico (Notion,
 
 El equipo vive en el repositorio del proyecto, no en el de la factory. Confirma con el usuario la ruta del repositorio (por defecto, el directorio actual si es el del proyecto). Si el repositorio aún no existe, propón crear la carpeta con solo estos archivos; crear el repositorio remoto queda en manos del usuario.
 
+**Documentos en `docs/`.** Copia al destino los documentos de la factory (requerimientos, arquitectura y, si hay, la entrega de diseño) en `docs/requerimientos.md`, `docs/arquitectura.md` y `docs/diseno-ED-<n>.md`, salvo que ya vivan en el repositorio. El `CLAUDE.md`, las skills y los agentes enlazan esas copias: así las rutas siguen valiendo cuando el repositorio se cree, en vez de apuntar a una carpeta de trabajo de la factory.
+
 Revisa lo que ya existe: `CLAUDE.md`, `.claude/skills/`, `.claude/agents/`, y el código si lo hay, para tomar de ahí comandos y convenciones reales.
 
 ### 3. Planear el equipo
@@ -51,7 +53,7 @@ Reglas para planear:
   - `qa`: comprueba los criterios de aceptación (Dado / Cuando / Entonces) y los no funcionales que se puedan probar.
 - Cada agente precarga, con el campo `skills`, solo las skills que usa su trabajo.
 
-Espera el visto bueno del plan antes de escribir.
+Espera el visto bueno del plan antes de escribir. Si el usuario delegó el visto bueno, sigue y deja el plan en el resumen final como lo que le habrías preguntado.
 
 ### 4. Escribir el CLAUDE.md
 
@@ -71,6 +73,10 @@ Si una skill del mismo nombre ya existe, actualízala en vez de crear otra.
 
 Usa `${CLAUDE_SKILL_DIR}/plantilla-agente.md`, un archivo por agente en `.claude/agents/`. Cada agente dice su rol, qué lee antes de empezar, qué puede y no puede hacer (por ejemplo, el implementador abre PR pero no fusiona) y qué devuelve. Dale solo las herramientas que su trabajo necesita.
 
+### 6b. Borradores de issues (opcional)
+
+Si el proyecto trabaja como dark factory (los requerimientos entran por issues), ofrece dejar un borrador de issue por incremento del orden de construcción en `docs/issues/<n>-<incremento>.md`: título, RF que cubre, criterios de aceptación, pantallas o frames de diseño que toca y skills que aplica. **No los publiques**: crear los issues en GitHub o GitLab queda en manos del usuario, o se hace solo si lo pide.
+
 ### 7. Verificar
 
 - El frontmatter de cada archivo es YAML válido, con `name` y `description`.
@@ -81,7 +87,7 @@ Usa `${CLAUDE_SKILL_DIR}/plantilla-agente.md`, un archivo por agente en `.claude
 
 ### 8. Entregar
 
-Muestra un resumen: la tabla final de archivos con su origen, los `TODO: confirmar` que quedaron y el siguiente paso, que normalmente es pedirle al agente `implementador` el primer incremento del orden de construcción.
+Muestra un resumen: la tabla final de archivos con su origen, los `TODO: confirmar` que quedaron y el siguiente paso, que normalmente es pedirle al agente `implementador` el primer incremento del orden de construcción. Los `TODO: confirmar` de comandos y rutas casi siempre se resuelven al crear el esqueleto: dilo así y deja escrito en el `CLAUDE.md` que el incremento que crea el esqueleto los reemplaza.
 
 No hagas commit ni push salvo que el usuario lo pida. Si lo pide, propón una rama y un PR para que una persona lo revise.
 

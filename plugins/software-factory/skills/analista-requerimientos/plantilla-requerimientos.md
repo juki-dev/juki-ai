@@ -69,7 +69,7 @@ flowchart TD
 - **Criterios de aceptación:**
   - Dado <contexto>, cuando <acción>, entonces <resultado>.
 - **Casos alternos y errores:** …
-- **Origen:** spec ("cita") | respuesta P<n> | supuesto S<n>
+- **Origen:** spec ("cita") | respuesta E<n> (pregunta de la entrevista) | supuesto S<n>
 
 ## 5. Requerimientos no funcionales
 

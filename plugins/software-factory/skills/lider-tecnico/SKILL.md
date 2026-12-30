@@ -39,7 +39,7 @@ Lee también su sección **Brief visual**: es lo que el usuario confirmó que se
 - **Restricciones** del documento de requerimientos: tecnologías o proveedores impuestos, fecha, presupuesto, normativa.
 - **Preferencias del equipo**: qué tecnologías domina, dónde quiere desplegar, cuánto puede pagar al mes.
 
-Pregunta solo lo que cambia la arquitectura y no está escrito, con el mismo formato de la estación 1: **rondas de máximo 5 preguntas**, cada una con su porqué, opciones y un valor por defecto ("si no sabes, asumo…"). Lo que el usuario delegue queda como supuesto. Los supuestos y preguntas siguen la numeración del documento de requerimientos (si allá llegan a S4, el primero tuyo es S5), para que no haya dos S1 distintos en la factory.
+Pregunta solo lo que cambia la arquitectura y no está escrito, con el mismo formato de la estación 1: **rondas de máximo 5 preguntas**, cada una con su porqué, opciones y un valor por defecto ("si no sabes, asumo…"). Lo que el usuario delegue queda como supuesto. Los supuestos y preguntas siguen la numeración del documento de requerimientos (si allá llegan a S4, el primero tuyo es S5), para que no haya dos S1 distintos en la factory. Las preguntas de la entrevista del analista llevan E (E1, E2…) y no cuentan en la serie P; si el documento es anterior y numeró la entrevista con P, empieza después de la última.
 
 ### 3. Detectar cambios de interfaz
 
@@ -101,12 +101,15 @@ Si falta algo y además hay un encargo abierto, escribe los dos: **No listo (fal
 
 Muestra al usuario un resumen breve: estado, las decisiones `DA` principales, los riesgos más altos, el encargo de diseño si lo hay y las preguntas abiertas. Pide su visto bueno o correcciones.
 
+Si el usuario delegó el visto bueno (por ejemplo, en una corrida de punta a punta con `/software-factory:fabrica`), sigue con tu mejor criterio y agrega al historial una línea con lo que le habrías preguntado.
+
 ### 8. Guardar y entregar
 
 Con el visto bueno, guarda el documento **en el mismo lugar que los requerimientos** y espera confirmación antes de escribir en Notion, en un issue o en un repositorio:
 
 - Notion: subpágina de la spec titulada **Arquitectura — <proyecto>**.
 - Repositorio: `docs/arquitectura/<proyecto>.md`.
+- Carpeta de archivos (los requerimientos están en una carpeta, sin Notion, repositorio ni issue): `arquitectura.md` al lado de los requerimientos.
 - Issue: comentario en el issue de origen. No edites el cuerpo del issue ni sus etiquetas. En un repositorio público, el comentario queda a la vista de todos.
 - Si el usuario no quiere ninguno, entrégalo en Markdown en el chat.
 
@@ -118,8 +121,9 @@ Cuando vuelva la entrega de diseño:
 
 1. Léela completa, en especial **Impacto en la arquitectura**.
 2. Actualiza lo que estaba abierto: datos por pantalla, contratos de la API, modelo de datos, componentes nuevos si hacen falta, con su `DA` y su trazabilidad.
-3. Si el diseño pide algo que contradice un requerimiento o cambia el alcance, no lo aceptes en silencio: regístralo como pregunta abierta y avísale al usuario.
-4. Cierra el encargo (`ED-01: cerrado`, con el enlace a la entrega), cambia el estado y agrega una entrada al historial.
+3. Revisa las **competencias para el equipo de agentes**: si la entrega trae un sistema de diseño (archivo de Figma, variables, componentes), agrega la competencia de construir las pantallas desde él, con el enlace al archivo. Sin esa fila, el generador del equipo no crea la skill.
+4. Si el diseño pide algo que contradice un requerimiento o cambia el alcance, no lo aceptes en silencio: regístralo como pregunta abierta y avísale al usuario.
+5. Cierra el encargo (`ED-01: cerrado`, con el enlace a la entrega), cambia el estado y agrega una entrada al historial.
 
 ## Errores comunes que debes evitar
 

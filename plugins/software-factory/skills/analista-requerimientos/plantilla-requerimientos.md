@@ -78,6 +78,7 @@ flowchart TD
 | RNF-01 | Rendimiento | | |
 | RNF-02 | Seguridad | | |
 | RNF-03 | Disponibilidad | | |
+| RNF-04 | Operación (monitoreo y alertas) | | |
 
 Categorías habituales: rendimiento, escalabilidad, disponibilidad, seguridad, privacidad y normativa, auditoría, accesibilidad, compatibilidad (navegadores, dispositivos), operación (monitoreo, respaldos).
 
@@ -95,7 +96,7 @@ Categorías habituales: rendimiento, escalabilidad, disponibilidad, seguridad, p
 
 ## 8. Restricciones
 
-Fecha límite, presupuesto, tecnologías o proveedores impuestos, equipo disponible, normativa.
+Fecha límite, presupuesto (de construcción y tope mensual de operación), tecnologías o proveedores impuestos, equipo disponible, normativa.
 
 ## 9. Supuestos
 
@@ -132,7 +133,8 @@ Fecha límite, presupuesto, tecnologías o proveedores impuestos, equipo disponi
 - [ ] Todos los roles identificados.
 - [ ] Alcance incluido y excluido explícitos.
 - [ ] Cada RF tiene prioridad y al menos un criterio de aceptación verificable.
-- [ ] Cada RNF es medible.
+- [ ] Cada RNF es medible, y hay al menos uno de operación.
+- [ ] El tope mensual de operación está definido, o consta que no lo hay.
 - [ ] Datos sensibles e integraciones identificados, con dueño.
 - [ ] Ninguna pregunta abierta bloquea un RF con prioridad "Debe".
 - [ ] Cada supuesto tiene quién lo confirma.

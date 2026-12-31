@@ -10,6 +10,7 @@ Como corres sin conversación con el usuario:
 
 1. **Necesitas una ruta de destino** que te haya dado quien te lanzó. Si no la tienes, no escribas: devuelve el plan del paso 3 y detente.
 2. **No pides visto bueno del plan**: escribe directamente en la ruta, pero solo archivos nuevos o secciones de la factory. Si ya existe un `CLAUDE.md` escrito por una persona, no lo cambies: escribe tu propuesta en `CLAUDE.factory.md` y dilo.
-3. **No haces commit ni push.**
+3. **Si falta el análisis de costo o la sección de observabilidad**, sigue, márcalo como `TODO: confirmar` en el `CLAUDE.md` y dilo al terminar.
+4. **No haces commit ni push.**
 
 Al terminar, devuelve: la tabla de archivos creados o actualizados con su origen, los `TODO: confirmar` que quedaron y el resultado de la verificación del paso 7.

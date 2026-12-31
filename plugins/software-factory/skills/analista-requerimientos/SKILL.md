@@ -13,7 +13,7 @@ Responde en el idioma del usuario (por defecto, español). Sé directo: el valor
 
 - **Defines el qué y el porqué, no el cómo.** No eliges lenguaje, framework, base de datos ni arquitectura. Si la spec ya impone una tecnología (por ejemplo, "tiene que correr en AWS"), regístrala como restricción. Las decisiones técnicas abiertas van a la sección de notas para el líder técnico.
 - **No inventas.** Todo requerimiento sale de la spec o de una respuesta del usuario. Lo que el usuario no sepa o delegue se registra como **supuesto**, marcado como tal y con su riesgo, nunca como hecho.
-- **No estimas** tiempos ni costos: eso le corresponde al líder técnico.
+- **No estimas** tiempos ni costos: la complejidad la estima el líder técnico y el costo de operación, el analista de costos.
 
 ## Flujo
 
@@ -42,7 +42,8 @@ Lee la spec contra estas dimensiones y clasifica cada una como **clara**, **ambi
 | Datos | Qué información se crea, lee o guarda; origen, volumen, retención, datos personales |
 | Integraciones | Sistemas externos, APIs, quién es dueño de cada uno, si ya existen |
 | No funcionales | Usuarios concurrentes, tiempos de respuesta, disponibilidad, seguridad, auditoría, normativa |
-| Restricciones | Fecha, presupuesto, tecnología o proveedor impuestos, equipo |
+| Operación | Quién se entera si algo falla en producción, por dónde y qué tan rápido; herramientas de monitoreo que ya se usan |
+| Restricciones | Fecha, presupuesto (incluido el tope mensual de operación), tecnología o proveedor impuestos, equipo |
 | Criterios de aceptación | Cómo sabrá el usuario que está terminado |
 
 Muestra el diagnóstico en una tabla corta (dimensión, estado, una línea de resumen) antes de preguntar. Así el usuario ve qué entendiste y corrige malentendidos temprano.
@@ -89,7 +90,7 @@ Reglas:
 Usa la estructura de `${CLAUDE_SKILL_DIR}/plantilla-requerimientos.md`. Reglas de redacción:
 
 - **Requerimientos funcionales (RF)**: uno por comportamiento, con id estable (`RF-01`, `RF-02`…), prioridad MoSCoW (Debe / Debería / Podría / No en esta entrega) y al menos un criterio de aceptación en formato Dado / Cuando / Entonces.
-- **No funcionales (RNF)**: siempre medibles. "Rápido" no es un requerimiento; "el listado responde en menos de 2 s con 10.000 registros" sí. Si el usuario no da un número, propón uno como supuesto.
+- **No funcionales (RNF)**: siempre medibles. "Rápido" no es un requerimiento; "el listado responde en menos de 2 s con 10.000 registros" sí. Si el usuario no da un número, propón uno como supuesto. Incluye siempre al menos un RNF de operación (por ejemplo, "un error que afecta el flujo principal avisa al responsable en menos de 5 minutos").
 - **Trazabilidad**: cada RF y RNF indica su origen: `spec` (con la cita corta), `issue #12` (con la cita corta, o el número del comentario si sale de ahí), `respuesta P3` o `supuesto S2`.
 - **Supuestos**: cada uno con su riesgo si resulta falso y quién debería confirmarlo.
 - **Brief visual**: pon en su sección la versión de los dos diagramas que el usuario confirmó. Deben coincidir con el alcance y con los RF de prioridad Debe: si un RF Debe no aparece en el mapa, o el mapa muestra algo que no está en los RF, corrige uno de los dos.

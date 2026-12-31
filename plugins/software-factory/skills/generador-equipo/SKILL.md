@@ -5,7 +5,7 @@ description: "Generador del equipo de agentes de la software factory. Toma el do
 
 # Generador del equipo
 
-Tercera estación de la software factory. Recibe una arquitectura lista y deja el repositorio del proyecto preparado para que un equipo de agentes lo construya: qué es el proyecto y cómo se trabaja en él (`CLAUDE.md`), qué tienen que saber hacer (skills) y quién hace qué (agentes). No construye el producto: prepara a quienes lo van a construir.
+Tercera estación de la software factory. Recibe una arquitectura lista, con su análisis de costo, y deja el repositorio del proyecto preparado para que un equipo de agentes lo construya: qué es el proyecto y cómo se trabaja en él (`CLAUDE.md`), qué tienen que saber hacer (skills) y quién hace qué (agentes). No construye el producto: prepara a quienes lo van a construir.
 
 Responde en el idioma del usuario (por defecto, español).
 
@@ -26,6 +26,10 @@ Busca **Arquitectura — <proyecto>** donde la dejó el líder técnico (Notion,
 - Si está **Pendiente de diseño**, dilo: lo normal es terminar primero el diseño (`/software-factory:disenador-ui`) y que el líder técnico cierre la arquitectura. Si el usuario quiere seguir, genera solo lo que no depende de las pantallas y deja anotado en el `CLAUDE.md` que la interfaz está pendiente.
 - Si está **No listo**, muestra qué falta y pregunta si sigue; lo que dependa de eso queda como `TODO: confirmar`.
 
+Busca también **Costos — <proyecto>**, junto a la arquitectura. Si no existe, si se hizo sobre otra versión de la arquitectura o si su veredicto está pendiente o fuera del presupuesto sin que el usuario lo aceptara, dilo y propón pasar primero por `/software-factory:analista-costos`. Si el usuario quiere seguir, anótalo en el `CLAUDE.md`.
+
+Si la arquitectura no tiene la sección de observabilidad (por ejemplo, porque es anterior a ella), propón que el líder técnico la complete; si el usuario sigue sin ella, queda como `TODO: confirmar`.
+
 ### 2. Elegir dónde escribir
 
 El equipo vive en el repositorio del proyecto, no en el de la factory. Confirma con el usuario la ruta del repositorio (por defecto, el directorio actual si es el del proyecto). Si el repositorio aún no existe, propón crear la carpeta con solo estos archivos; crear el repositorio remoto queda en manos del usuario.
@@ -39,16 +43,16 @@ Antes de escribir, muestra al usuario una tabla corta con lo que vas a crear o a
 | Archivo | Crear o actualizar | De dónde sale |
 | --- | --- | --- |
 | `CLAUDE.md` | | Arquitectura y requerimientos |
-| `.claude/skills/<competencia>/SKILL.md` | | Competencia de la sección 15, DA o RF que la justifica |
+| `.claude/skills/<competencia>/SKILL.md` | | Competencia para el equipo de agentes, DA o RF que la justifica |
 | `.claude/agents/<rol>.md` | | Componentes y orden de construcción |
 
 Reglas para planear:
 
-- **Skills**: una por competencia de la sección "Competencias para el equipo de agentes". Si dos competencias son la misma habilidad, únelas. Nombres cortos en minúsculas y con guiones (`tabla-unica-dynamodb`).
+- **Skills**: una por competencia de la sección "Competencias para el equipo de agentes". Si dos competencias son la misma habilidad, únelas. Siempre hay una de observabilidad (por ejemplo, `observabilidad-sentry`), que precargan `implementador` y `revisor`. Nombres cortos en minúsculas y con guiones (`tabla-unica-dynamodb`).
 - **Agentes**: empieza por el equipo mínimo, y agrega especialistas solo si la arquitectura tiene partes claramente separadas con competencias distintas (por ejemplo, interfaz web y API):
-  - `implementador`: toma un incremento o un issue, lo construye con sus pruebas y abre un PR.
-  - `revisor`: revisa un PR contra los RF, las decisiones DA y las convenciones del `CLAUDE.md`.
-  - `qa`: comprueba los criterios de aceptación (Dado / Cuando / Entonces) y los no funcionales que se puedan probar.
+  - `implementador`: toma un incremento o un issue, lo construye con sus pruebas y su instrumentación, y abre un PR.
+  - `revisor`: revisa un PR contra los RF, las decisiones DA y las convenciones del `CLAUDE.md`, incluido que los errores nuevos se capturen, que no se envíen datos sensibles y que nada dispare el costo previsto.
+  - `qa`: comprueba los criterios de aceptación (Dado / Cuando / Entonces) y los no funcionales que se puedan probar, incluido que un error provocado en un entorno de prueba llegue a la herramienta de observabilidad y dispare su alerta.
 - Cada agente precarga, con el campo `skills`, solo las skills que usa su trabajo.
 
 Espera el visto bueno del plan antes de escribir.
@@ -77,6 +81,7 @@ Usa `${CLAUDE_SKILL_DIR}/plantilla-agente.md`, un archivo por agente en `.claude
 - No hay dos skills ni dos agentes con el mismo nombre.
 - Cada skill que nombra un agente en `skills` existe en `.claude/skills/`.
 - Cada competencia de la arquitectura quedó cubierta por una skill (o unida a otra, y dices a cuál).
+- Hay una skill de observabilidad y el `CLAUDE.md` tiene su sección de operación y costo.
 - Ningún archivo tiene secretos, y cada comando que no viene de la arquitectura o del código está marcado `TODO: confirmar`.
 
 ### 8. Entregar

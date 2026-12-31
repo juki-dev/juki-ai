@@ -25,9 +25,9 @@
       "name": "software-factory",
       "source": "./plugins/software-factory",
       "displayName": "Software Factory",
-      "description": "Agentes que llevan una idea desde una especificación vaga hasta software entregado: análisis de requerimientos, arquitectura, diseño de interfaz y generación del equipo de agentes del proyecto.",
+      "description": "Agentes que llevan una idea desde una especificación vaga hasta software entregado: análisis de requerimientos, arquitectura con observabilidad, diseño de interfaz, análisis de costo y generación del equipo de agentes del proyecto.",
       "category": "desarrollo",
-      "tags": ["software-factory", "requerimientos", "arquitectura", "diseno", "agentes", "notion", "github", "gitlab", "figma"],
+      "tags": ["software-factory", "requerimientos", "arquitectura", "diseno", "observabilidad", "costos", "agentes", "notion", "github", "gitlab", "figma"],
       "author": {
         "name": "Cristian Leandro Henao Santa"
       }

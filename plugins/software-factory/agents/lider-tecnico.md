@@ -12,4 +12,4 @@ Como corres sin conversación con el usuario, cambian tres cosas:
 2. **No guardas en Notion, issues ni repositorios remotos.** Si quien te lanzó te dio una ruta local, escribe ahí el documento; si no, devuélvelo completo en tu respuesta.
 3. **No pides visto bueno.** Quien te lanzó revisa el documento con el usuario.
 
-Al terminar, devuelve: el estado del documento, dónde quedó (o el documento), las decisiones DA principales, los supuestos con más riesgo, el encargo de diseño si lo hay y la lista de competencias para el equipo de agentes.
+Al terminar, devuelve: el estado del documento, dónde quedó (o el documento), las decisiones DA principales, la observabilidad propuesta, los supuestos con más riesgo, el encargo de diseño si lo hay y la lista de competencias para el equipo de agentes.

@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "software-factory",
   "displayName": "Software Factory",
-  "description": "Agentes que llevan una idea desde una especificación vaga hasta el equipo de agentes que la construye: análisis de requerimientos, arquitectura, diseño de interfaz y generación de CLAUDE.md, skills y agentes.",
-  "version": "0.2.0",
+  "description": "Agentes que llevan una idea desde una especificación vaga hasta el equipo de agentes que la construye: análisis de requerimientos, arquitectura con observabilidad, diseño de interfaz, análisis de costo y generación de CLAUDE.md, skills y agentes.",
+  "version": "0.3.0",
   "author": {
     "name": "Cristian Leandro Henao Santa"
   },
@@ -18,6 +18,9 @@
     "github",
     "gitlab",
     "arquitectura",
+    "observabilidad",
+    "sentry",
+    "costos",
     "diseno",
     "figma",
     "agentes",

@@ -6,6 +6,7 @@
 
 - Requerimientos: <enlace o ruta> (versión <n>)
 - Arquitectura: <enlace o ruta> (versión <n>)
+- Costos: <enlace o ruta, o "sin análisis"> (versión <n>)
 - Diseño: <enlace o ruta, o "no aplica">
 
 Ante una duda de alcance, manda el documento de requerimientos; ante una duda técnica, el de arquitectura.
@@ -26,6 +27,13 @@ Ante una duda de alcance, manda el documento de requerimientos; ante una duda t�
 - Ejecutar en local: `<comando>` o `TODO: confirmar`
 - Desplegar: `<comando o pipeline>` o `TODO: confirmar`
 
+## Operación y costo
+
+- Observabilidad: <herramienta> — DA-0n. Cómo instrumentar: skill `<observabilidad-…>`.
+- Alertas: <a quién y por dónde llegan>.
+- Nunca se envía: <datos que se filtran>.
+- Presupuesto mensual: <monto o "no definido">. Un servicio nuevo o un plan más alto se consulta antes con una persona.
+
 ## Cómo se trabaja
 
 1. Cada tarea sale de un issue o de un incremento del orden de construcción.
@@ -38,6 +46,7 @@ Ante una duda de alcance, manda el documento de requerimientos; ante una duda t�
 - Cumple los criterios de aceptación de sus RF.
 - Las pruebas pasan en local y en CI.
 - No rompe las decisiones DA ni los no funcionales.
+- Los errores nuevos se capturan en la herramienta de observabilidad, sin datos sensibles.
 - Si cambió algo de la arquitectura, el documento de arquitectura queda actualizado.
 
 ## Equipo de agentes

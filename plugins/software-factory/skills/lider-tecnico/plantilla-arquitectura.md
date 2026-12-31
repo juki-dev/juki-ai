@@ -1,7 +1,7 @@
 # Arquitectura — <nombre del proyecto>
 
 **Estado:** Listo para construcción | Pendiente de diseño (ED-01) | No listo (falta: …), que puede ir junto con Pendiente de diseño
-**Versión:** 1 · **Fecha:** <AAAA-MM-DD> · **Requerimientos:** <enlace al documento de requerimientos, versión>
+**Versión:** 1 · **Fecha:** <AAAA-MM-DD> · **Requerimientos:** <enlace al documento de requerimientos, versión> · **Costos:** <enlace al análisis de costo, o "pendiente">
 
 Las secciones que no apliquen se dejan con "No aplica" y una línea de por qué.
 
@@ -105,27 +105,47 @@ sequenceDiagram
 
 ## 10. Despliegue y entornos
 
-Dónde corre cada componente, qué entornos hay (por ejemplo, desarrollo y producción), cómo se despliega y cómo se monitorea. Sin detalle de configuración.
+Dónde corre cada componente, qué entornos hay (por ejemplo, desarrollo y producción), y cómo se despliega. Sin detalle de configuración.
 
-## 11. Trazabilidad
+## 11. Observabilidad y monitoreo
+
+**Herramienta:** Sentry (DA-…), más las métricas del proveedor de nube para lo que la aplicación no ve. Si es otra, por qué.
+
+| Qué se observa | Con qué | Dónde se instrumenta |
+| --- | --- | --- |
+| Errores sin manejar | | Cada componente con código |
+| Rendimiento del flujo principal | | |
+| Logs | | |
+| Tareas programadas y colas | | |
+| Disponibilidad | | |
+
+| Alerta | Se dispara cuando | A quién y por dónde | Qué se hace | RNF |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
+- **Contexto de cada evento:** entorno, versión desplegada e identificador para seguir una petición entre componentes.
+- **Qué no se envía:** datos personales, credenciales y cuerpos de petición que se filtran.
+- **Muestreo y retención:** porcentaje de trazas por entorno y días que se guardan los logs.
+
+## 12. Trazabilidad
 
 | RF (prioridad Debe) | Componentes | Incremento |
 | --- | --- | --- |
 | RF-01 | | 1 |
 
-## 12. Riesgos técnicos
+## 13. Riesgos técnicos
 
 | Riesgo | Impacto | Mitigación |
 | --- | --- | --- |
 | | Alto / Medio / Bajo | |
 
-## 13. Orden de construcción
+## 14. Orden de construcción
 
 | Incremento | Qué entrega | RF | Complejidad |
 | --- | --- | --- | --- |
-| 1 | Recorrido completo del flujo principal, mínimo | | Baja / Media / Alta |
+| 1 | Recorrido completo del flujo principal, mínimo, con captura de errores y alertas básicas | | Baja / Media / Alta |
 
-## 14. Interfaz y encargo de diseño
+## 15. Interfaz y encargo de diseño
 
 **¿Hay cambios de interfaz?** Sí / No. Si es No, esta sección termina aquí.
 
@@ -144,7 +164,7 @@ Dónde corre cada componente, qué entornos hay (por ejemplo, desarrollo y produ
 - **Qué se necesita de vuelta:** entrega de diseño con enlaces (Figma o Claude Design), inventario de pantallas, navegación, estados y el impacto en la arquitectura (datos nuevos, acciones nuevas, tiempo real, archivos o imágenes).
 - **Secciones de este documento que esperan el diseño:** por ejemplo, contratos de la API por pantalla y partes del modelo de datos.
 
-## 15. Competencias para el equipo de agentes
+## 16. Competencias para el equipo de agentes
 
 Lo específico de este proyecto que un agente necesita saber para construirlo. Es la entrada de la estación que genera las skills y los agentes.
 
@@ -152,7 +172,7 @@ Lo específico de este proyecto que un agente necesita saber para construirlo. E
 | --- | --- | --- |
 | | DA-01, RF-03 | Incremento 1 |
 
-## 16. Supuestos y preguntas abiertas
+## 17. Supuestos y preguntas abiertas
 
 | Id | Tipo | Texto | Riesgo o qué bloquea | Quién responde |
 | --- | --- | --- | --- | --- |
@@ -166,7 +186,8 @@ Lo específico de este proyecto que un agente necesita saber para construirlo. E
 - [ ] Cada RNF tiene un mecanismo concreto y una forma de verificarlo.
 - [ ] Las decisiones importantes tienen su DA con alternativas descartadas.
 - [ ] Autenticación, autorización, secretos y datos sensibles están resueltos.
-- [ ] El orden de construcción empieza por un recorrido completo del flujo principal.
+- [ ] La observabilidad dice qué se mide, con qué, qué alertas hay, a quién le llegan y qué datos no se envían.
+- [ ] El orden de construcción empieza por un recorrido completo del flujo principal, con captura de errores y alertas básicas.
 - [ ] Las competencias para el equipo de agentes son específicas del proyecto.
 - [ ] Ninguna pregunta abierta bloquea el primer incremento.
 - [ ] Si hay cambios de interfaz, el encargo ED está cerrado (si está abierto, el estado es "Pendiente de diseño").
